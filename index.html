@@ -1,0 +1,1083 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sala Secreta - O Código dos Contratos Públicos</title>
+  <meta name="description" content="Como se preparar para fechar o primeiro contrato público. Aula gratuita e online - 11 de março.">
+  
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            background: '#050505',
+            foreground: '#ffffff',
+          }
+        }
+      }
+    }
+  </script>
+  
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    html {
+      scroll-behavior: smooth;
+    }
+    
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: #050505;
+      color: #ffffff;
+      overflow-x: hidden;
+    }
+    
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    
+    ::-webkit-scrollbar-track {
+      background: #050505;
+    }
+    
+    ::-webkit-scrollbar-thumb {
+      background: #333;
+      border-radius: 4px;
+    }
+    
+    ::-webkit-scrollbar-thumb:hover {
+      background: #555;
+    }
+    
+    /* Glow effects */
+    .glow-text {
+      text-shadow: 0 0 30px rgba(255, 255, 255, 0.5),
+                   0 0 60px rgba(255, 255, 255, 0.3),
+                   0 0 90px rgba(255, 255, 255, 0.15);
+    }
+    
+    .glow-border {
+      box-shadow: 0 0 20px rgba(255, 255, 255, 0.2),
+                  inset 0 0 20px rgba(255, 255, 255, 0.05);
+    }
+    
+    /* Card hover effect */
+    .card-hover {
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    
+    .card-hover:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4),
+                  0 0 40px rgba(255, 255, 255, 0.08);
+    }
+    
+    /* Pulse glow animation */
+    @keyframes pulse-glow {
+      0%, 100% { 
+        box-shadow: 0 0 20px rgba(255, 255, 255, 0.2),
+                    0 0 40px rgba(255, 255, 255, 0.1);
+      }
+      50% { 
+        box-shadow: 0 0 40px rgba(255, 255, 255, 0.4),
+                    0 0 80px rgba(255, 255, 255, 0.2);
+      }
+    }
+    
+    .animate-pulse-glow {
+      animation: pulse-glow 3s ease-in-out infinite;
+    }
+    
+    /* Floating animation */
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+    }
+    
+    .animate-float {
+      animation: float 4s ease-in-out infinite;
+    }
+    
+    /* Fade in up animation */
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    
+    .fade-in-up {
+      opacity: 0;
+      transform: translateY(30px);
+    }
+    
+    .fade-in-up.visible {
+      animation: fadeInUp 0.7s ease forwards;
+    }
+    
+    /* Grid pattern background */
+    .grid-pattern {
+      background-image: 
+        linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+      background-size: 60px 60px;
+    }
+    
+    /* Section divider */
+    .section-divider {
+      height: 1px;
+      background: linear-gradient(90deg, 
+        transparent 0%, 
+        rgba(255, 255, 255, 0.1) 50%, 
+        transparent 100%);
+    }
+    
+    /* Button hover effect */
+    .btn-primary {
+      transition: all 0.3s ease;
+    }
+    
+    .btn-primary:hover {
+      transform: scale(1.05) translateY(-2px);
+      box-shadow: 0 0 40px rgba(255, 255, 255, 0.4),
+                  0 0 60px rgba(255, 255, 255, 0.2);
+    }
+    
+    /* Stagger animation delays */
+    .delay-100 { animation-delay: 100ms; }
+    .delay-200 { animation-delay: 200ms; }
+    .delay-300 { animation-delay: 300ms; }
+    .delay-400 { animation-delay: 400ms; }
+    .delay-500 { animation-delay: 500ms; }
+    .delay-600 { animation-delay: 600ms; }
+    .delay-700 { animation-delay: 700ms; }
+  </style>
+</head>
+<body>
+  <!-- HERO SECTION -->
+  <section class="relative min-h-screen flex flex-col items-center justify-center overflow-hidden bg-[#050505]">
+    <!-- Background effects -->
+    <div class="absolute inset-0">
+      <!-- Radial gradient -->
+      <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_center_top,rgba(255,255,255,0.1)_0%,transparent_50%)]"></div>
+      
+      <!-- Grid pattern -->
+      <div class="absolute inset-0 opacity-30 grid-pattern"></div>
+      
+      <!-- Floating orbs -->
+      <div class="absolute top-1/4 left-1/4 w-64 h-64 bg-white/5 rounded-full blur-[100px] animate-pulse"></div>
+      <div class="absolute bottom-1/4 right-1/4 w-96 h-96 bg-white/3 rounded-full blur-[120px] animate-pulse" style="animation-delay: 1s;"></div>
+      
+      <!-- Light streaks -->
+      <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[1px] h-40 bg-gradient-to-b from-white/40 to-transparent"></div>
+      <div class="absolute top-20 left-1/3 w-[1px] h-24 bg-gradient-to-b from-white/20 to-transparent rotate-12"></div>
+      <div class="absolute top-20 right-1/3 w-[1px] h-24 bg-gradient-to-b from-white/20 to-transparent -rotate-12"></div>
+    </div>
+
+    <!-- Content -->
+    <div class="relative z-10 text-center px-4 max-w-5xl mx-auto">
+      <!-- Badge -->
+      <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-white/20 bg-white/5 backdrop-blur-sm mb-8 fade-in-up">
+        <i data-lucide="sparkles" class="w-4 h-4 text-white"></i>
+        <span class="text-sm text-white/80 tracking-wide">AULA EXCLUSIVA E GRATUITA</span>
+      </div>
+
+      <!-- Main Title -->
+      <h1 class="text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-bold text-white mb-4 tracking-tight fade-in-up delay-100">
+        <span class="block glow-text">SALA SECRETA</span>
+      </h1>
+
+      <!-- Subtitle -->
+      <div class="mb-8 fade-in-up delay-200">
+        <p class="text-xl sm:text-2xl md:text-3xl text-white/90 font-light tracking-wide mb-2">
+          O Código dos Contratos Públicos
+        </p>
+        <div class="w-24 h-[1px] bg-gradient-to-r from-transparent via-white/50 to-transparent mx-auto"></div>
+      </div>
+
+      <!-- Hook -->
+      <p class="text-lg sm:text-xl md:text-2xl text-white/70 mb-4 max-w-2xl mx-auto leading-relaxed fade-in-up delay-300">
+        Como se preparar para fechar o primeiro contrato público
+      </p>
+
+      <!-- Event Info -->
+      <div class="flex flex-wrap items-center justify-center gap-4 sm:gap-6 mb-10 text-white/60 text-sm sm:text-base fade-in-up delay-400">
+        <span class="flex items-center gap-2">
+          <span class="w-1.5 h-1.5 bg-white rounded-full animate-pulse"></span>
+          Aula gratuita e online
+        </span>
+        <span class="hidden sm:block text-white/30">|</span>
+        <span>11 de março</span>
+        <span class="hidden sm:block text-white/30">|</span>
+        <span class="text-white/80 font-medium">Vagas limitadas</span>
+      </div>
+
+      <!-- CTA Button -->
+      <a href="#intro" class="group relative inline-flex items-center gap-3 bg-white text-black font-semibold text-lg px-10 py-5 rounded-xl btn-primary fade-in-up delay-500">
+        <span>Quero uma vaga</span>
+        <i data-lucide="chevron-down" class="w-5 h-5 group-hover:translate-y-1 transition-transform"></i>
+      </a>
+
+      <!-- Urgency hint -->
+      <p class="mt-6 text-white/40 text-sm fade-in-up delay-600">
+        Apenas 20 vagas disponíveis
+      </p>
+    </div>
+
+    <!-- Bottom gradient fade -->
+    <div class="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-[#050505] to-transparent"></div>
+  </section>
+
+  <!-- INTRO SECTION -->
+  <section id="intro" class="relative py-24 sm:py-32 bg-[#050505] overflow-hidden">
+    <!-- Background effects -->
+    <div class="absolute inset-0">
+      <div class="absolute top-0 left-0 w-full h-[1px] bg-gradient-to-r from-transparent via-white/10 to-transparent"></div>
+      <div class="absolute top-1/3 right-0 w-72 h-72 bg-white/3 rounded-full blur-[100px]"></div>
+    </div>
+
+    <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Opening statement -->
+      <div class="max-w-4xl mx-auto text-center mb-20 fade-in-up">
+        <p class="text-xl sm:text-2xl md:text-3xl text-white/90 leading-relaxed mb-8">
+          Se você é <span class="text-white font-semibold">arquiteto, engenheiro, urbanista</span> ou 
+          <span class="text-white font-semibold">profissional técnico</span> da cidade e sente que poderia 
+          <span class="text-white font-semibold">faturar muito mais</span> com o que já sabe, esta aula é para você.
+        </p>
+      </div>
+
+      <!-- The Opportunity -->
+      <div class="grid md:grid-cols-2 gap-12 items-center mb-20 fade-in-up">
+        <div>
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-white/20 bg-white/5 mb-6">
+            <i data-lucide="building-2" class="w-4 h-4 text-white/70"></i>
+            <span class="text-xs text-white/70 uppercase tracking-wider">O Mercado</span>
+          </div>
+          <h2 class="text-3xl sm:text-4xl font-bold text-white mb-6">
+            Existe um mercado que contrata todos os anos, tem orçamento disponível e precisa de profissionais qualificados
+          </h2>
+          <p class="text-xl text-white/60">
+            O setor público.
+          </p>
+        </div>
+        <div class="relative">
+          <div class="absolute inset-0 bg-white/5 rounded-2xl blur-xl"></div>
+          <div class="relative bg-gradient-to-br from-white/10 to-white/5 border border-white/10 rounded-2xl p-8">
+            <div class="flex items-start gap-4 mb-6">
+              <div class="w-12 h-12 rounded-xl bg-white/10 flex items-center justify-center flex-shrink-0">
+                <i data-lucide="trending-up" class="w-6 h-6 text-white"></i>
+              </div>
+              <div>
+                <h3 class="text-white font-semibold text-lg mb-1">Demanda Constante</h3>
+                <p class="text-white/60 text-sm">Contratos anuais garantidos</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-4 mb-6">
+              <div class="w-12 h-12 rounded-xl bg-white/10 flex items-center justify-center flex-shrink-0">
+                <i data-lucide="users" class="w-6 h-6 text-white"></i>
+              </div>
+              <div>
+                <h3 class="text-white font-semibold text-lg mb-1">Profissionais Escassos</h3>
+                <p class="text-white/60 text-sm">Poucos sabem como acessar</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-4">
+              <div class="w-12 h-12 rounded-xl bg-white/10 flex items-center justify-center flex-shrink-0">
+                <i data-lucide="target" class="w-6 h-6 text-white"></i>
+              </div>
+              <div>
+                <h3 class="text-white font-semibold text-lg mb-1">Valores Elevados</h3>
+                <p class="text-white/60 text-sm">Contratos de 5 e 6 dígitos</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- The Problem -->
+      <div class="text-center max-w-3xl mx-auto mb-16 fade-in-up">
+        <div class="w-16 h-16 rounded-full bg-white/5 border border-white/20 flex items-center justify-center mx-auto mb-6">
+          <span class="text-2xl text-white/80">?</span>
+        </div>
+        <h3 class="text-2xl sm:text-3xl font-bold text-white mb-4">
+          O problema é que ninguém ensina como acessar essas oportunidades
+        </h3>
+      </div>
+
+      <!-- The Contrast -->
+      <div class="grid sm:grid-cols-2 gap-6 max-w-4xl mx-auto fade-in-up">
+        <div class="relative group">
+          <div class="absolute inset-0 bg-white/5 rounded-2xl blur-lg opacity-0 group-hover:opacity-100 transition-opacity"></div>
+          <div class="relative bg-white/5 border border-white/10 rounded-2xl p-6 h-full">
+            <div class="flex items-center gap-3 mb-4">
+              <div class="w-3 h-3 rounded-full bg-white/30"></div>
+              <span class="text-white/50 text-sm uppercase tracking-wider">Mercado Privado</span>
+            </div>
+            <p class="text-white/70">
+              Enquanto muitos disputam clientes no mercado privado, competindo por preço e visibilidade...
+            </p>
+          </div>
+        </div>
+        <div class="relative group">
+          <div class="absolute inset-0 bg-white/10 rounded-2xl blur-lg opacity-0 group-hover:opacity-100 transition-opacity"></div>
+          <div class="relative bg-gradient-to-br from-white/15 to-white/5 border border-white/30 rounded-2xl p-6 h-full glow-border">
+            <div class="flex items-center gap-3 mb-4">
+              <div class="w-3 h-3 rounded-full bg-white animate-pulse"></div>
+              <span class="text-white text-sm uppercase tracking-wider font-medium">Setor Público</span>
+            </div>
+            <p class="text-white">
+              Alguns profissionais estão fechando contratos com prefeituras e órgãos públicos, com mais <span class="text-white font-semibold">previsibilidade</span>, <span class="text-white font-semibold">reconhecimento</span> e <span class="text-white font-semibold">valores mais altos</span>.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Promise -->
+      <div class="mt-16 text-center fade-in-up">
+        <p class="text-xl sm:text-2xl text-white/80 max-w-2xl mx-auto">
+          Nesta aula, você vai entender <span class="text-white font-semibold">exatamente como entrar nesse mercado</span>.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHAT YOU WILL LEARN SECTION -->
+  <section class="relative py-24 sm:py-32 bg-[#050505] overflow-hidden">
+    <!-- Background effects -->
+    <div class="absolute inset-0">
+      <div class="absolute top-0 left-0 w-full h-[1px] bg-gradient-to-r from-transparent via-white/10 to-transparent"></div>
+      <div class="absolute bottom-1/4 left-0 w-96 h-96 bg-white/3 rounded-full blur-[120px]"></div>
+      <div class="absolute top-1/3 right-0 w-64 h-64 bg-white/2 rounded-full blur-[100px]"></div>
+    </div>
+
+    <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Header -->
+      <div class="text-center mb-16 fade-in-up">
+        <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-white/20 bg-white/5 mb-6">
+          <i data-lucide="clock" class="w-4 h-4 text-white/70"></i>
+          <span class="text-sm text-white/70">60 MINUTOS DE CONTEÚDO PURO</span>
+        </div>
+        <h2 class="text-3xl sm:text-4xl md:text-5xl font-bold text-white mb-4">
+          O QUE VOCÊ VAI APRENDER
+        </h2>
+        <div class="w-24 h-[1px] bg-gradient-to-r from-transparent via-white/40 to-transparent mx-auto"></div>
+      </div>
+
+      <!-- Content Grid -->
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Card 1 -->
+        <div class="group relative fade-in-up">
+          <div class="absolute inset-0 bg-white/5 rounded-2xl blur-xl opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+          <div class="relative h-full bg-gradient-to-br from-white/10 to-white/5 border border-white/10 rounded-2xl p-6 card-hover">
+            <div class="w-14 h-14 rounded-xl bg-white/10 flex items-center justify-center mb-5 group-hover:bg-white/15 transition-colors">
+              <i data-lucide="file-text" class="w-7 h-7 text-white"></i>
+            </div>
+            <h3 class="text-white font-semibold text-lg mb-3 leading-snug">
+              Como sair do zero e estruturar sua primeira proposta para o setor público
+            </h3>
+            <p class="text-white/50 text-sm">Do planejamento à apresentação profissional</p>
+          </div>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="group relative fade-in-up delay-100">
+          <div class="absolute inset-0 bg-white/5 rounded-2xl blur-xl opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+          <div class="relative h-full bg-gradient-to-br from-white/10 to-white/5 border border-white/10 rounded-2xl p-6 card-hover">
+            <div class="w-14 h-14 rounded-xl bg-white/10 flex items-center justify-center mb-5 group-hover:bg-white/15 transition-colors">
+              <i data-lucide="rocket" class="w-7 h-7 text-white"></i>
+            </div>
+            <h3 class="text-white font-semibold text-lg mb-3 leading-snug">
+              Como se preparar para fechar o primeiro contrato público, mesmo sem experiência
+            </h3>
+            <p class="text-white/50 text-sm">O caminho passo a passo para iniciantes</p>
+          </div>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="group relative fade-in-up delay-200">
+          <div class="absolute inset-0 bg-white/5 rounded-2xl blur-xl opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+          <div class="relative h-full bg-gradient-to-br from-white/10 to-white/5 border border-white/10 rounded-2xl p-6 card-hover">
+            <div class="w-14 h-14 rounded-xl bg-white/10 flex items-center justify-center mb-5 group-hover:bg-white/15 transition-colors">
+              <i data-lucide="graduation-cap" class="w-7 h-7 text-white"></i>
+            </div>
+            <h3 class="text-white font-semibold text-lg mb-3 leading-snug">
+              Como transformar sua formação técnica em oportunidades reais com prefeituras e órgãos públicos
+            </h3>
+            <p class="text-white/50 text-sm">Converta seu conhecimento em contratos</p>
+          </div>
+        </div>
+
+        <!-- Card 4 -->
+        <div class="group relative fade-in-up delay-300">
+          <div class="absolute inset-0 bg-white/5 rounded-2xl blur-xl opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+          <div class="relative h-full bg-gradient-to-br from-white/10 to-white/5 border border-white/10 rounded-2xl p-6 card-hover">
+            <div class="w-14 h-14 rounded-xl bg-white/10 flex items-center justify-center mb-5 group-hover:bg-white/15 transition-colors">
+              <i data-lucide="trending-up" class="w-7 h-7 text-white"></i>
+            </div>
+            <h3 class="text-white font-semibold text-lg mb-3 leading-snug">
+              Como acessar um mercado que paga melhor e tem demanda constante
+            </h3>
+            <p class="text-white/50 text-sm">Descubra onde estão as melhores oportunidades</p>
+          </div>
+        </div>
+
+        <!-- Card 5 -->
+        <div class="group relative fade-in-up delay-400">
+          <div class="absolute inset-0 bg-white/5 rounded-2xl blur-xl opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+          <div class="relative h-full bg-gradient-to-br from-white/10 to-white/5 border border-white/10 rounded-2xl p-6 card-hover">
+            <div class="w-14 h-14 rounded-xl bg-white/10 flex items-center justify-center mb-5 group-hover:bg-white/15 transition-colors">
+              <i data-lucide="alert-triangle" class="w-7 h-7 text-white"></i>
+            </div>
+            <h3 class="text-white font-semibold text-lg mb-3 leading-snug">
+              Quais erros impedem profissionais qualificados de fechar contratos públicos
+            </h3>
+            <p class="text-white/50 text-sm">Evite as armadilhas mais comuns</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom highlight -->
+      <div class="mt-16 text-center fade-in-up delay-500">
+        <div class="inline-flex items-center gap-3 px-6 py-3 rounded-full border border-white/20 bg-white/5">
+          <div class="w-2 h-2 rounded-full bg-white animate-pulse"></div>
+          <span class="text-white/80">Tudo isso em apenas 60 minutos de aula ao vivo</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TARGET AUDIENCE SECTION -->
+  <section class="relative py-24 sm:py-32 bg-[#050505] overflow-hidden">
+    <!-- Background effects -->
+    <div class="absolute inset-0">
+      <div class="absolute top-0 left-0 w-full h-[1px] bg-gradient-to-r from-transparent via-white/10 to-transparent"></div>
+      <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-white/3 rounded-full blur-[150px]"></div>
+    </div>
+
+    <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Header -->
+      <div class="text-center mb-16 fade-in-up">
+        <h2 class="text-3xl sm:text-4xl md:text-5xl font-bold text-white mb-4">
+          PARA QUEM É ESTA AULA
+        </h2>
+        <div class="w-24 h-[1px] bg-gradient-to-r from-transparent via-white/40 to-transparent mx-auto"></div>
+      </div>
+
+      <!-- Two columns -->
+      <div class="grid lg:grid-cols-2 gap-8">
+        <!-- For You -->
+        <div class="fade-in-up">
+          <div class="relative h-full">
+            <div class="absolute inset-0 bg-gradient-to-br from-white/15 to-white/5 rounded-3xl blur-xl opacity-50"></div>
+            <div class="relative h-full bg-gradient-to-br from-white/10 to-white/5 border border-white/20 rounded-3xl p-8 glow-border">
+              <!-- Header -->
+              <div class="flex items-center gap-4 mb-8">
+                <div class="w-14 h-14 rounded-2xl bg-white/15 flex items-center justify-center">
+                  <i data-lucide="user-check" class="w-7 h-7 text-white"></i>
+                </div>
+                <div>
+                  <h3 class="text-2xl font-bold text-white">Para Quem É</h3>
+                  <p class="text-white/50 text-sm">Esta aula foi feita para você se:</p>
+                </div>
+              </div>
+
+              <!-- Items -->
+              <ul class="space-y-4">
+                <li class="flex items-start gap-4 group">
+                  <div class="w-6 h-6 rounded-full bg-white/15 flex items-center justify-center flex-shrink-0 mt-0.5 group-hover:bg-white/25 transition-colors">
+                    <i data-lucide="check" class="w-4 h-4 text-white"></i>
+                  </div>
+                  <span class="text-white/80 group-hover:text-white transition-colors">Profissionais da cidade que querem crescer em 2026</span>
+                </li>
+                <li class="flex items-start gap-4 group">
+                  <div class="w-6 h-6 rounded-full bg-white/15 flex items-center justify-center flex-shrink-0 mt-0.5 group-hover:bg-white/25 transition-colors">
+                    <i data-lucide="check" class="w-4 h-4 text-white"></i>
+                  </div>
+                  <span class="text-white/80 group-hover:text-white transition-colors">Arquitetos, engenheiros e técnicos que buscam novos contratos</span>
+                </li>
+                <li class="flex items-start gap-4 group">
+                  <div class="w-6 h-6 rounded-full bg-white/15 flex items-center justify-center flex-shrink-0 mt-0.5 group-hover:bg-white/25 transition-colors">
+                    <i data-lucide="check" class="w-4 h-4 text-white"></i>
+                  </div>
+                  <span class="text-white/80 group-hover:text-white transition-colors">Quem quer parar de depender apenas do mercado privado</span>
+                </li>
+                <li class="flex items-start gap-4 group">
+                  <div class="w-6 h-6 rounded-full bg-white/15 flex items-center justify-center flex-shrink-0 mt-0.5 group-hover:bg-white/25 transition-colors">
+                    <i data-lucide="check" class="w-4 h-4 text-white"></i>
+                  </div>
+                  <span class="text-white/80 group-hover:text-white transition-colors">Quem deseja mais previsibilidade e reconhecimento profissional</span>
+                </li>
+                <li class="flex items-start gap-4 group">
+                  <div class="w-6 h-6 rounded-full bg-white/15 flex items-center justify-center flex-shrink-0 mt-0.5 group-hover:bg-white/25 transition-colors">
+                    <i data-lucide="check" class="w-4 h-4 text-white"></i>
+                  </div>
+                  <span class="text-white/80 group-hover:text-white transition-colors">Quem quer aprender a acessar oportunidades no setor público</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Not For You -->
+        <div class="fade-in-up delay-200">
+          <div class="relative h-full">
+            <div class="absolute inset-0 bg-white/5 rounded-3xl blur-xl opacity-30"></div>
+            <div class="relative h-full bg-white/5 border border-white/10 rounded-3xl p-8">
+              <!-- Header -->
+              <div class="flex items-center gap-4 mb-8">
+                <div class="w-14 h-14 rounded-2xl bg-white/10 flex items-center justify-center">
+                  <i data-lucide="user-x" class="w-7 h-7 text-white/60"></i>
+                </div>
+                <div>
+                  <h3 class="text-2xl font-bold text-white/80">Para Quem Não É</h3>
+                  <p class="text-white/40 text-sm">Esta aula não é para você se:</p>
+                </div>
+              </div>
+
+              <!-- Items -->
+              <ul class="space-y-4">
+                <li class="flex items-start gap-4 group">
+                  <div class="w-6 h-6 rounded-full bg-white/10 flex items-center justify-center flex-shrink-0 mt-0.5">
+                    <i data-lucide="x" class="w-4 h-4 text-white/50"></i>
+                  </div>
+                  <span class="text-white/50">Quem busca dinheiro rápido ou fórmulas mágicas</span>
+                </li>
+                <li class="flex items-start gap-4 group">
+                  <div class="w-6 h-6 rounded-full bg-white/10 flex items-center justify-center flex-shrink-0 mt-0.5">
+                    <i data-lucide="x" class="w-4 h-4 text-white/50"></i>
+                  </div>
+                  <span class="text-white/50">Quem não pretende mudar a forma de atuar</span>
+                </li>
+                <li class="flex items-start gap-4 group">
+                  <div class="w-6 h-6 rounded-full bg-white/10 flex items-center justify-center flex-shrink-0 mt-0.5">
+                    <i data-lucide="x" class="w-4 h-4 text-white/50"></i>
+                  </div>
+                  <span class="text-white/50">Quem está satisfeito com o faturamento atual</span>
+                </li>
+                <li class="flex items-start gap-4 group">
+                  <div class="w-6 h-6 rounded-full bg-white/10 flex items-center justify-center flex-shrink-0 mt-0.5">
+                    <i data-lucide="x" class="w-4 h-4 text-white/50"></i>
+                  </div>
+                  <span class="text-white/50">Quem não quer atuar em projetos maiores e mais estratégicos</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY PARTICIPATE SECTION -->
+  <section class="relative py-24 sm:py-32 bg-[#050505] overflow-hidden">
+    <!-- Background effects -->
+    <div class="absolute inset-0">
+      <div class="absolute top-0 left-0 w-full h-[1px] bg-gradient-to-r from-transparent via-white/10 to-transparent"></div>
+      <div class="absolute bottom-0 right-0 w-[600px] h-[600px] bg-white/5 rounded-full blur-[150px]"></div>
+      <div class="absolute top-1/4 left-0 w-64 h-64 bg-white/3 rounded-full blur-[100px]"></div>
+    </div>
+
+    <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Header -->
+      <div class="text-center mb-16 fade-in-up">
+        <h2 class="text-3xl sm:text-4xl md:text-5xl font-bold text-white mb-4">
+          POR QUE PARTICIPAR
+        </h2>
+        <div class="w-24 h-[1px] bg-gradient-to-r from-transparent via-white/40 to-transparent mx-auto mb-8"></div>
+      </div>
+
+      <!-- Main statement -->
+      <div class="max-w-4xl mx-auto text-center mb-16 fade-in-up">
+        <p class="text-xl sm:text-2xl text-white/80 leading-relaxed mb-8">
+          Há mais de <span class="text-white font-semibold">20 anos atuando</span> com projetos e contratos públicos.
+        </p>
+        <p class="text-lg text-white/60 leading-relaxed">
+          Contratos de cinco e seis dígitos. Demanda constante e previsível.
+        </p>
+      </div>
+
+      <!-- Stats Grid -->
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-16">
+        <!-- Stat 1 -->
+        <div class="group relative fade-in-up">
+          <div class="absolute inset-0 bg-white/5 rounded-2xl blur-xl opacity-0 group-hover:opacity-100 transition-opacity"></div>
+          <div class="relative text-center bg-gradient-to-br from-white/10 to-white/5 border border-white/10 rounded-2xl p-6 card-hover">
+            <div class="w-12 h-12 rounded-xl bg-white/10 flex items-center justify-center mx-auto mb-4">
+              <i data-lucide="briefcase" class="w-6 h-6 text-white"></i>
+            </div>
+            <div class="text-3xl sm:text-4xl font-bold text-white mb-1">20+</div>
+            <div class="text-white/70 font-medium mb-2">Anos de experiência</div>
+            <div class="text-white/40 text-sm">Atuando com projetos e contratos públicos</div>
+          </div>
+        </div>
+
+        <!-- Stat 2 -->
+        <div class="group relative fade-in-up delay-100">
+          <div class="absolute inset-0 bg-white/5 rounded-2xl blur-xl opacity-0 group-hover:opacity-100 transition-opacity"></div>
+          <div class="relative text-center bg-gradient-to-br from-white/10 to-white/5 border border-white/10 rounded-2xl p-6 card-hover">
+            <div class="w-12 h-12 rounded-xl bg-white/10 flex items-center justify-center mx-auto mb-4">
+              <i data-lucide="trending-up" class="w-6 h-6 text-white"></i>
+            </div>
+            <div class="text-3xl sm:text-4xl font-bold text-white mb-1">5-6</div>
+            <div class="text-white/70 font-medium mb-2">Dígitos</div>
+            <div class="text-white/40 text-sm">Contratos de alto valor fechados</div>
+          </div>
+        </div>
+
+        <!-- Stat 3 -->
+        <div class="group relative fade-in-up delay-200">
+          <div class="absolute inset-0 bg-white/5 rounded-2xl blur-xl opacity-0 group-hover:opacity-100 transition-opacity"></div>
+          <div class="relative text-center bg-gradient-to-br from-white/10 to-white/5 border border-white/10 rounded-2xl p-6 card-hover">
+            <div class="w-12 h-12 rounded-xl bg-white/10 flex items-center justify-center mx-auto mb-4">
+              <i data-lucide="users" class="w-6 h-6 text-white"></i>
+            </div>
+            <div class="text-3xl sm:text-4xl font-bold text-white mb-1">Contínua</div>
+            <div class="text-white/70 font-medium mb-2">Demanda</div>
+            <div class="text-white/40 text-sm">Previsibilidade garantida</div>
+          </div>
+        </div>
+
+        <!-- Stat 4 -->
+        <div class="group relative fade-in-up delay-300">
+          <div class="absolute inset-0 bg-white/5 rounded-2xl blur-xl opacity-0 group-hover:opacity-100 transition-opacity"></div>
+          <div class="relative text-center bg-gradient-to-br from-white/10 to-white/5 border border-white/10 rounded-2xl p-6 card-hover">
+            <div class="w-12 h-12 rounded-xl bg-white/10 flex items-center justify-center mx-auto mb-4">
+              <i data-lucide="award" class="w-6 h-6 text-white"></i>
+            </div>
+            <div class="text-3xl sm:text-4xl font-bold text-white mb-1">Método</div>
+            <div class="text-white/70 font-medium mb-2">Comprovado</div>
+            <div class="text-white/40 text-sm">Governo como cliente recorrente</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Promise -->
+      <div class="relative max-w-3xl mx-auto fade-in-up delay-400">
+        <div class="absolute inset-0 bg-gradient-to-r from-white/10 via-white/20 to-white/10 rounded-3xl blur-xl"></div>
+        <div class="relative bg-gradient-to-br from-white/15 to-white/5 border border-white/30 rounded-3xl p-8 sm:p-10 text-center glow-border">
+          <div class="w-16 h-16 rounded-full bg-white/15 flex items-center justify-center mx-auto mb-6">
+            <span class="text-3xl">🔓</span>
+          </div>
+          <p class="text-xl sm:text-2xl text-white leading-relaxed">
+            Nesta aula vou <span class="text-white font-semibold">abrir o caminho</span> que utilizo para transformar o governo em cliente recorrente e mostrar como você pode se preparar para fazer o mesmo.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EVENT INFO SECTION -->
+  <section class="relative py-24 sm:py-32 bg-[#050505] overflow-hidden">
+    <!-- Background effects -->
+    <div class="absolute inset-0">
+      <div class="absolute top-0 left-0 w-full h-[1px] bg-gradient-to-r from-transparent via-white/10 to-transparent"></div>
+      <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[1000px] h-[600px] bg-white/5 rounded-full blur-[150px]"></div>
+    </div>
+
+    <div class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Header -->
+      <div class="text-center mb-16 fade-in-up">
+        <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-white/20 bg-white/5 mb-6">
+          <span class="text-sm text-white/70">INFORMAÇÕES DA AULA</span>
+        </div>
+        <h2 class="text-3xl sm:text-4xl md:text-5xl font-bold text-white mb-4">
+          SALA SECRETA
+        </h2>
+        <p class="text-xl text-white/60">
+          Viver de Obras Públicas
+        </p>
+      </div>
+
+      <!-- Event Details Grid -->
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-12 fade-in-up">
+        <!-- Data -->
+        <div class="group relative">
+          <div class="relative h-full rounded-2xl p-6 bg-gradient-to-br from-white/15 to-white/5 border border-white/30 glow-border">
+            <div class="flex items-center gap-4">
+              <div class="w-12 h-12 rounded-xl bg-white/15 flex items-center justify-center flex-shrink-0">
+                <i data-lucide="calendar" class="w-6 h-6 text-white"></i>
+              </div>
+              <div>
+                <div class="text-white/50 text-sm mb-1">Data</div>
+                <div class="text-white font-semibold text-lg">11 de março</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Formato -->
+        <div class="group relative">
+          <div class="relative h-full rounded-2xl p-6 bg-white/5 border border-white/10 hover:bg-white/10 transition-all">
+            <div class="flex items-center gap-4">
+              <div class="w-12 h-12 rounded-xl bg-white/10 flex items-center justify-center flex-shrink-0">
+                <i data-lucide="video" class="w-6 h-6 text-white"></i>
+              </div>
+              <div>
+                <div class="text-white/50 text-sm mb-1">Formato</div>
+                <div class="text-white/90 font-semibold">Online e ao vivo</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Duração -->
+        <div class="group relative">
+          <div class="relative h-full rounded-2xl p-6 bg-white/5 border border-white/10 hover:bg-white/10 transition-all">
+            <div class="flex items-center gap-4">
+              <div class="w-12 h-12 rounded-xl bg-white/10 flex items-center justify-center flex-shrink-0">
+                <i data-lucide="clock" class="w-6 h-6 text-white"></i>
+              </div>
+              <div>
+                <div class="text-white/50 text-sm mb-1">Duração</div>
+                <div class="text-white/90 font-semibold">60 minutos</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Investimento -->
+        <div class="group relative">
+          <div class="relative h-full rounded-2xl p-6 bg-white/5 border border-white/10 hover:bg-white/10 transition-all">
+            <div class="flex items-center gap-4">
+              <div class="w-12 h-12 rounded-xl bg-white/10 flex items-center justify-center flex-shrink-0">
+                <i data-lucide="ticket" class="w-6 h-6 text-white"></i>
+              </div>
+              <div>
+                <div class="text-white/50 text-sm mb-1">Investimento</div>
+                <div class="text-white/90 font-semibold">Gratuito</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Vagas -->
+        <div class="group relative sm:col-span-2 lg:col-span-1">
+          <div class="relative h-full rounded-2xl p-6 bg-gradient-to-br from-white/15 to-white/5 border border-white/30 glow-border">
+            <div class="flex items-center gap-4">
+              <div class="w-12 h-12 rounded-xl bg-white/15 flex items-center justify-center flex-shrink-0">
+                <i data-lucide="users" class="w-6 h-6 text-white"></i>
+              </div>
+              <div>
+                <div class="text-white/50 text-sm mb-1">Vagas</div>
+                <div class="text-white font-semibold text-lg">Limitadas a 20 profissionais</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Urgency Box -->
+      <div class="relative fade-in-up delay-200">
+        <div class="absolute inset-0 bg-gradient-to-r from-white/10 via-white/20 to-white/10 rounded-3xl blur-xl animate-pulse"></div>
+        <div class="relative bg-gradient-to-br from-white/15 to-white/5 border border-white/30 rounded-3xl p-8 text-center glow-border">
+          <div class="flex items-center justify-center gap-3 mb-4">
+            <div class="w-3 h-3 rounded-full bg-white animate-pulse"></div>
+            <span class="text-white/80 text-lg font-medium">Vagas limitadas para garantir interação</span>
+          </div>
+          <p class="text-white/60 max-w-xl mx-auto">
+            Esta aula é fechada e com vagas limitadas para permitir interação direta e clareza total sobre os próximos passos.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA SECTION -->
+  <section class="relative py-24 sm:py-32 bg-[#050505] overflow-hidden">
+    <!-- Background effects -->
+    <div class="absolute inset-0">
+      <div class="absolute top-0 left-0 w-full h-[1px] bg-gradient-to-r from-transparent via-white/10 to-transparent"></div>
+      
+      <!-- Central glow -->
+      <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[600px] bg-white/10 rounded-full blur-[150px]"></div>
+      
+      <!-- Light rays -->
+      <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[2px] h-48 bg-gradient-to-b from-white/30 to-transparent"></div>
+      <div class="absolute top-0 left-1/3 w-[1px] h-32 bg-gradient-to-b from-white/15 to-transparent rotate-12"></div>
+      <div class="absolute top-0 right-1/3 w-[1px] h-32 bg-gradient-to-b from-white/15 to-transparent -rotate-12"></div>
+      
+      <!-- Grid pattern -->
+      <div class="absolute inset-0 opacity-20 grid-pattern" style="background-size: 40px 40px;"></div>
+    </div>
+
+    <div class="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center fade-in-up">
+        <!-- Badge -->
+        <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-white/30 bg-white/10 mb-8 animate-pulse-glow">
+          <i data-lucide="lock" class="w-4 h-4 text-white"></i>
+          <span class="text-sm text-white font-medium tracking-wide">GARANTA SUA VAGA</span>
+        </div>
+
+        <!-- Title -->
+        <h2 class="text-3xl sm:text-4xl md:text-5xl font-bold text-white mb-6">
+          Não perca esta oportunidade
+        </h2>
+
+        <!-- Description -->
+        <p class="text-lg sm:text-xl text-white/70 mb-10 max-w-2xl mx-auto leading-relaxed">
+          Esta aula é fechada e com vagas limitadas para permitir interação direta e clareza total sobre os próximos passos.
+        </p>
+
+        <!-- CTA Button -->
+        <div class="mb-8">
+          <a href="#" class="group relative inline-flex items-center gap-3 bg-white text-black font-bold text-lg sm:text-xl px-12 py-6 rounded-2xl btn-primary animate-pulse-glow">
+            <i data-lucide="sparkles" class="w-6 h-6"></i>
+            <span>Quero uma vaga</span>
+            <i data-lucide="arrow-right" class="w-6 h-6 group-hover:translate-x-1 transition-transform"></i>
+          </a>
+        </div>
+
+        <!-- Subtext -->
+        <p class="text-white/50 text-sm">
+          Clique no botão acima e confirme sua inscrição gratuita
+        </p>
+
+        <!-- Trust indicators -->
+        <div class="mt-12 flex flex-wrap items-center justify-center gap-6 text-white/40 text-sm">
+          <div class="flex items-center gap-2">
+            <div class="w-2 h-2 rounded-full bg-white/60"></div>
+            <span>100% Gratuito</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <div class="w-2 h-2 rounded-full bg-white/60"></div>
+            <span>Vagas Limitadas</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <div class="w-2 h-2 rounded-full bg-white/60"></div>
+            <span>Ao Vivo</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT SECTION -->
+  <section class="relative py-24 sm:py-32 bg-[#050505] overflow-hidden">
+    <!-- Background effects -->
+    <div class="absolute inset-0">
+      <div class="absolute top-0 left-0 w-full h-[1px] bg-gradient-to-r from-transparent via-white/10 to-transparent"></div>
+      <div class="absolute bottom-0 left-0 w-[500px] h-[500px] bg-white/5 rounded-full blur-[150px]"></div>
+      <div class="absolute top-1/4 right-0 w-64 h-64 bg-white/3 rounded-full blur-[100px]"></div>
+    </div>
+
+    <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Header -->
+      <div class="text-center mb-16 fade-in-up">
+        <h2 class="text-3xl sm:text-4xl md:text-5xl font-bold text-white mb-4">
+          QUEM É VINICIUS RIBEIRO
+        </h2>
+        <div class="w-24 h-[1px] bg-gradient-to-r from-transparent via-white/40 to-transparent mx-auto"></div>
+      </div>
+
+      <div class="grid lg:grid-cols-5 gap-12 items-start">
+        <!-- Photo placeholder -->
+        <div class="lg:col-span-2 fade-in-up">
+          <div class="relative">
+            <!-- Glow effect -->
+            <div class="absolute inset-0 bg-white/10 rounded-3xl blur-2xl"></div>
+            
+            <!-- Photo container -->
+            <div class="relative bg-gradient-to-br from-white/15 to-white/5 border border-white/20 rounded-3xl overflow-hidden glow-border">
+              <!-- Placeholder for photo -->
+              <img src="img/bio.png" alt="">
+              
+              <!-- Decorative elements -->
+              <div class="absolute top-4 right-4 w-3 h-3 rounded-full bg-white/30"></div>
+              <div class="absolute bottom-4 left-4 w-2 h-2 rounded-full bg-white/20"></div>
+            </div>
+
+            <!-- Name tag -->
+            <div class="absolute -bottom-4 left-1/2 -translate-x-1/2 bg-white text-black px-6 py-2 rounded-full font-semibold whitespace-nowrap">
+              Vinicius Ribeiro
+            </div>
+          </div>
+        </div>
+
+        <!-- Bio content -->
+        <div class="lg:col-span-3 fade-in-up delay-200">
+          <div class="space-y-6">
+            <!-- Main bio -->
+            <div class="bg-white/5 border border-white/10 rounded-2xl p-6">
+              <div class="flex items-center gap-3 mb-4">
+                <div class="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center">
+                  <i data-lucide="graduation-cap" class="w-5 h-5 text-white"></i>
+                </div>
+                <h3 class="text-white font-semibold">Formação Acadêmica</h3>
+              </div>
+              <p class="text-white/70 leading-relaxed">
+                Arquiteto e urbanista, doutor em Administração na linha de Inovação e Competitividade pela Universidade de Caxias do Sul, com formação internacional em Urbanismo Próximo pelo Institute for Advanced Architecture of Catalonia (IAAC) e período de doutorado sanduíche na University of Westminster, em Londres, com bolsa CAPES.
+              </p>
+            </div>
+
+            <!-- Experience -->
+            <div class="bg-white/5 border border-white/10 rounded-2xl p-6">
+              <div class="flex items-center gap-3 mb-4">
+                <div class="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center">
+                  <i data-lucide="briefcase" class="w-5 h-5 text-white"></i>
+                </div>
+                <h3 class="text-white font-semibold">Experiência Profissional</h3>
+              </div>
+              <p class="text-white/70 leading-relaxed">
+                Atua diretamente há mais de uma década na estruturação, contratação e gestão de projetos e serviços técnicos para o poder público. Já participou da elaboração e atualização de Planos Diretores, Planos de Mobilidade e projetos territoriais estratégicos em diversos municípios brasileiros, integrando metodologias alinhadas aos ODS, indicadores ISO e agendas de cidades inteligentes, resilientes e sustentáveis.
+              </p>
+            </div>
+
+            <!-- Public service -->
+            <div class="bg-white/5 border border-white/10 rounded-2xl p-6">
+              <div class="flex items-center gap-3 mb-4">
+                <div class="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center">
+                  <i data-lucide="building" class="w-5 h-5 text-white"></i>
+                </div>
+                <h3 class="text-white font-semibold">Atuação no Setor Público</h3>
+              </div>
+              <p class="text-white/70 leading-relaxed">
+                Foi Secretário Municipal de Planejamento e de Trânsito, Transportes e Mobilidade em Caxias do Sul, experiência que lhe proporcionou visão prática e institucional sobre como o poder público planeja, contrata e executa serviços técnicos. Também foi professor universitário e mantém vínculo com grupo de pesquisa em inovação urbana.
+              </p>
+            </div>
+
+            <!-- Current role -->
+            <div class="bg-gradient-to-br from-white/10 to-white/5 border border-white/20 rounded-2xl p-6 glow-border">
+              <div class="flex items-center gap-3 mb-4">
+                <div class="w-10 h-10 rounded-xl bg-white/15 flex items-center justify-center">
+                  <i data-lucide="award" class="w-5 h-5 text-white"></i>
+                </div>
+                <h3 class="text-white font-semibold">Atualmente</h3>
+              </div>
+              <p class="text-white/80 leading-relaxed">
+                É diretor da GO Arquitetura, Planejamento e Mobilidade, escritório com atuação consolidada em contratos públicos de médio e alto valor, reconhecido pela capacidade de estruturar propostas técnicas competitivas e relações institucionais duradouras.
+              </p>
+            </div>
+
+            <!-- Teaching -->
+            <div class="bg-white/5 border border-white/10 rounded-2xl p-6">
+              <div class="flex items-center gap-3 mb-4">
+                <div class="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center">
+                  <i data-lucide="book-open" class="w-5 h-5 text-white"></i>
+                </div>
+                <h3 class="text-white font-semibold">Mentoria</h3>
+              </div>
+              <p class="text-white/70 leading-relaxed">
+                Nos últimos anos, vem orientando arquitetos, engenheiros e especialistas urbanos que desejam transformar conhecimento técnico em autoridade percebida, ampliar oportunidades e acessar o mercado público de forma estratégica e recorrente.
+              </p>
+            </div>
+
+            <!-- Final statement -->
+            <div class="relative mt-8 p-6 rounded-2xl border border-white/30 bg-gradient-to-br from-white/15 to-white/5 glow-border">
+              <div class="absolute -top-3 left-6 bg-white text-black px-4 py-1 rounded-full text-sm font-semibold">
+                A Proposta
+              </div>
+              <p class="text-white leading-relaxed pt-2">
+                A proposta desta aula é compartilhar, de forma direta e aplicável, o método utilizado para transformar o setor público em cliente recorrente — com posicionamento, previsibilidade e valorização profissional.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="relative py-12 bg-[#030303] overflow-hidden">
+    <!-- Background effects -->
+    <div class="absolute inset-0">
+      <div class="absolute top-0 left-0 w-full h-[1px] bg-gradient-to-r from-transparent via-white/10 to-transparent"></div>
+    </div>
+
+    <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col items-center justify-center text-center">
+        <!-- Logo/Brand -->
+        <div class="flex items-center gap-3 mb-6">
+          <div class="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center border border-white/20">
+            <i data-lucide="lock" class="w-5 h-5 text-white"></i>
+          </div>
+          <span class="text-white font-bold text-xl tracking-wide">SALA SECRETA</span>
+        </div>
+
+        <!-- Tagline -->
+        <p class="text-white/50 text-sm mb-8 max-w-md">
+          O Código dos Contratos Públicos
+        </p>
+
+        <!-- Divider -->
+        <div class="w-32 h-[1px] bg-gradient-to-r from-transparent via-white/20 to-transparent mb-8"></div>
+
+        <!-- Copyright -->
+        <p class="text-white/30 text-xs">
+          © 2026 Sala Secreta. Todos os direitos reservados.
+        </p>
+
+        <!-- Legal links -->
+        <div class="flex items-center gap-6 mt-4 text-white/30 text-xs">
+          <span class="hover:text-white/50 cursor-pointer transition-colors">Política de Privacidade</span>
+          <span class="hover:text-white/50 cursor-pointer transition-colors">Termos de Uso</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- JavaScript for animations -->
+  <script>
+    // Initialize Lucide icons
+    lucide.createIcons();
+    
+    // Intersection Observer for fade-in animations
+    const observerOptions = {
+      root: null,
+      rootMargin: '0px',
+      threshold: 0.1
+    };
+    
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, observerOptions);
+    
+    // Observe all fade-in-up elements
+    document.querySelectorAll('.fade-in-up').forEach(el => {
+      observer.observe(el);
+    });
+    
+    // Smooth scroll for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          target.scrollIntoView({
+            behavior: 'smooth',
+            block: 'start'
+          });
+        }
+      });
+    });
+  </script>
+</body>
+</html>
